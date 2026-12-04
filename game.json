@@ -59,7 +59,7 @@
       "pack_bits": 8
     },
     "pack": "lz4",
-    "min_saving": 0.05
+    "min_saving": 0
   },
   "dlc": true,
   "update": {
