@@ -1,0 +1,54 @@
+{
+  "title": "Project Gotham Racing 4",
+  "package": "pgr4-nx",
+  "nro": "pgr4-nx.nro",
+  "shaders": true,
+  "asis": [
+    "default\\.xex",
+    "default\\.xexp",
+    "gw\\.xex",
+    "gw\\.xexp"
+  ],
+  "min_pack_size": 65536,
+  "lz4": [
+    ".*"
+  ],
+  "skip": [
+    "\\$SystemUpdate/.*",
+    "\\$TitleUpdate/.*",
+    "AvatarAssetPack/.*",
+    "nxeart"
+  ],
+  "needs": [
+    "gw\\.xex",
+    "Game/Areas/St_Petersburg_sunny\\.stream2"
+  ],
+  "movies": {
+    "match": "Movies/.*\\.bik",
+    "container": "bink",
+    "mean_psnr": 40.5,
+    "min_psnr": 37,
+    "keep_above": 0.9,
+    "fraction": 0.25,
+    "min_kbps": 100,
+    "gop": 120,
+    "zxc": true
+  },
+  "music": {
+    "match": "Game/Audio/Music[01]/.*\\.(wma|mp3)",
+    "kbps": 96
+  },
+  "dlc": true,
+  "update": {
+    "title": "Title Update #2"
+  },
+  "texts": {
+    "game": "Your Xbox 360 disc of Project Gotham Racing 4 as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code>, <code>gw.xex</code>, <code>Game/</code> and <code>Movies/</code>).",
+    "update": "The game's Title Update #2, as the Xbox 360 package you have (a <code>LIVE</code> file named like <code>TU_16L61VP_...</code>), or the folder it was extracted to (with <code>default.xexp</code>, <code>gw.xexp</code> and <code>Pgr4TitleUpdate.bin</code>). The port runs the update's code, so it is needed; <code>Pgr4TitleUpdate.bin</code> goes to <code>update/</code>, where the game reads it.",
+    "dlc": "Optional: the game's downloadable packs, as the Xbox 360 packages you have (<code>LIVE</code> files, such as Vehicle Pack 1). The game reads them in place from <code>dlc/</code>.",
+    "audio": "Re-encode the music to Opus at 96 kbit/s (recommended): the radio's 115 songs, about 0.64 GB to 0.38 GB, as the port's own set. Needs a browser with an Opus encoder (Chrome, Edge or Firefox); without one, or unticked, the original songs are kept.",
+    "movies": "Re-encode the movies to H.265 (recommended: the Switch's video hardware plays them): each movie's bitrate stepped until it is as good as the port's own set (a mean PSNR of 40 dB), about 0.42 GB to 0.19 GB; a movie the encoder cannot match stays Bink. Needs a browser with an H.265 encoder and decoder (Chrome or Edge on a recent graphics card); without one, or unticked, the original movies are kept.",
+    "settings": "The game writes its settings file, <code>pgr4.toml</code>, at its first start; the game menu (hold A+B+X+Y+L+R) changes it.",
+    "footer": "Project Gotham Racing is a trademark of Microsoft. Not affiliated with or endorsed by Bizarre Creations, Microsoft or Nintendo."
+  }
+}
