@@ -22,6 +22,11 @@ the DLC packs. In the browser, with nothing uploaded, the page writes `switch/pg
 - **The music as Opus** (an option, on by default): the radio's 115 WMA songs (`Game/Audio/Music0`, `Music1`) as Ogg
   Opus at 96 kbit/s, `NAME.wma.opus` in place of the originals (pgr3-nx-installer's `lib/music.js`). The port's own set:
   640 MB to 377 MB.
+- **The sound banks as Opus** (with the music's option): each of the 155 `.baf` banks (`Game/Audio`, `gw/`) as
+  `NAME.baf.xmop`, its XMA sounds' frames as Opus at 128 / 64 kbit/s (`lib/baf.js`: Bizarre Creations' bank format,
+  blur-nx-installer's reader for a bank that is a whole file; `lib/xmop.js`), which the port's XMA emulation plays
+  from the Opus. The port's own set (`test/xmop_node.mjs`): 136 banks as `.xmop`, 19 kept (18 with no XMA sound the
+  port plays from Opus, 1 not smaller), 175.7 MB to 123.0 MB; `test/xmop_check.mjs` OK on all 136.
 - **The movies as H.265** (an option, on by default): each Bink movie as `NAME.bik.hevc.lz4b`, its bitrate stepped
   until the mean PSNR reaches 40.5 dB (pgr3-nx-installer's ladder). The port's own set: 13 movies, 424 MB to 186 MB, one
   (`Welcome_Career.bik`) kept Bink.
