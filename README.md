@@ -12,10 +12,15 @@ the DLC packs. In the browser, with nothing uploaded, the page writes `switch/pg
 
 - **1,004 shaders**: 980 in `default.xex` (the update's patch applied), and 24 that the game makes at run time (PGR4's
   menus and races, and Geometry Wars: Waves, which builds all of its own), built into the release NRO
-  (`release/pgr4-nx.nro`, `BANJO_RENUT_RELEASE_SHADERS`). No game file stores a shader container (every file scanned).
-- **The shader variants compiled for the Switch**: 2,184 from the port's Ryujinx pipeline lists (the menus and the
-  first street race; 2,932 compiled with the generic ones), about 15 MB on the SD card. The cache carries the NRO's own
-  uam tag (`bnx6`, `lib/variants.js`) and `wasm/uam.wasm` is built from the port's uam.
+  (`release/pgr4-nx.nro.gz`, `BANJO_RENUT_RELEASE_SHADERS`). No game file stores a shader container (every file scanned).
+- **The shader variants compiled for the Switch**, at a level the player picks: **97 %** (8,780 variants, the default) or
+  **98 %** (18,742), about 48 or 102 MB on the SD card. They come from the console's own pipeline list (ten days of
+  play and test races), each also as every internal resolution from 360 to 1080 lines draws it, the base's predictor and the port's
+  `tools/deko3d_variant_cross.py` (each shader's recorded draws with the states it was seen with elsewhere). The levels
+  are named by a test on that list: from its first three quarters, the same recipe holds 97.2 % and 98.1 % of every
+  variant the whole list asks for (54 and 69 % of the ones that came later; the predictor alone 4 to 7 %). A variant that is
+  missing compiles in the background while a general one draws. The cache carries the NRO's own uam tag (`bnx6`,
+  `lib/variants.js`) and `wasm/uam.wasm` is built from the port's uam.
 - **The game's files** as they are or LZ4-packed, the update's `default.xexp` beside `default.xex` and its other files
   (`gw.xexp`, `Pgr4TitleUpdate.bin`) in `update/`, which the port mounts as `UPDATE:`; the DLC packages in `dlc/` (read
   in place), and the folder index.
@@ -27,6 +32,8 @@ the DLC packs. In the browser, with nothing uploaded, the page writes `switch/pg
   blur-nx-installer's reader for a bank that is a whole file; `lib/xmop.js`), which the port's XMA emulation plays
   from the Opus. The port's own set (`test/xmop_node.mjs`): 136 banks as `.xmop`, 19 kept (18 with no XMA sound the
   port plays from Opus, 1 not smaller), 175.7 MB to 123.0 MB; `test/xmop_check.mjs` OK on all 136.
+- **LSFG frame generation's shaders** (an option; from the template, the port's own hand-off): made on the page from the player's own
+  `Lossless.dll` (Lossless Scaling), into `config/lsfg/Cache/Deko3D/`. The DLL goes nowhere.
 - **The movies as H.265** (an option, on by default): each Bink movie as `NAME.bik.hevc.lz4b`, its bitrate stepped
   until the mean PSNR reaches 40.5 dB (pgr3-nx-installer's ladder). The port's own set: 13 movies, 424 MB to 186 MB, one
   (`Welcome_Career.bik`) kept Bink.
@@ -35,16 +42,22 @@ What this fork changed from pgr3-nx-installer: `game.json` (PGR4's files, Title 
 texts); `py/` synced to the port's own shader tools (its `deko3d_glsl_opt.py`, with `twinsel_shaders.txt` and
 `glsl_pass_exclude.txt`, PGR3's exclusion list out); `wasm/renut_hlsl` rebuilt from the port's translator (PGR4's
 vertex inputs POSITION5/6 and the TANGENT1 interpolator) and `wasm/uam` from its uam; the DKSH cache tag `bnx6` (the NRO's);
-the icon (the NRO's, no cover art).
+the icon (the NRO's); an NRO over 90 MB stored as gzip.
 
-Tested with `test/full_node.mjs` on the disc and the update (`--reference --no-audio --no-movies`: 980 shaders made,
-2,932 variants compiled in 120 s on 15 threads, a 6.1 GB zip; the GLSL the native chain's for 768 shaders, the rest
-differing by DXC's version) and `test/check_zip.py` (every file right, every CRC right, the shader files the reference
-build's). Not yet: the page itself in a browser, the movies' and the songs' re-encodes in the page (the port's own
-re-encodes play in Ryujinx).
+Tested for 1.0.0 (2026-12-14):
 
-**1.0.0** (not released): `release/pgr4-nx.nro` is pgr4-nx built with `BANJO_RENUT_RELEASE_SHADERS` (no PGO: the
-user's word comes first), the 3D image at 720 lines handheld and docked.
+- **In a browser** (`serve.py --test-files --test-packages --test-out`, `test/browser.html?update=folder`, Chromium 156, 16
+  threads): the disc's folder and the update, every option on, 97 %: 636 s, a 5.72 GB zip. The movies 347 MB to 145 (10 of 13;
+  the other 3 stay Bink: nothing to gain with this graphics card's encoder), the sound banks 136 MB to 77 (137 of 155), the songs 611 MB to 367,
+  the rest packed 4,783 MB to 4,650. `test/check_zip.py`: all 1,034 files of `game_root/` right, the update's 3 too.
+- **In Node** (`test/full_node.mjs --reference --no-audio`, both levels): the shader files the manifest names.
+  The disc's `.iso` with the `LIVE` package of the update (`--no-compile`): the same GLSL, the same 1,034 files.
+- **The zip's files in Ryujinx** (the emulator), as they are, with the program's own defaults: the menus, a new profile and the
+  first street race with its radio; no log written.
+- **The LSFG step**: the 52 files equal to the port's own set, byte for byte.
+
+The NRO is 126 MB, over GitHub's 100 MB a file: `release/pgr4-nx.nro.gz` (46 MB), which the page decompresses and checks
+against the NRO's own SHA-256 (`tools/make_release.py --nro-gzip-mb`).
 
 The previous fork's notes (pgr3-nx-installer), kept for the history:
 

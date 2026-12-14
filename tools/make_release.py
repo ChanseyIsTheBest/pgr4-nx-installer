@@ -31,6 +31,7 @@ Then run test/full_node.mjs on the game with --reference: it makes the shader fi
 SHA-256 into the build's entry, so the page can say whether the player's are the release's.
 """
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -101,6 +102,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--port', required=True)
     ap.add_argument('--nro', required=True)
+    ap.add_argument('--nro-gzip-mb', type=int, default=90, help='an NRO over this many MB is stored as gzip')
     ap.add_argument('--game', required=True)
     ap.add_argument('--edition', default='Xbox 360 disc')
     ap.add_argument('--version', default='1.0.0')
@@ -145,8 +147,20 @@ def main():
     xex = open(os.path.join(a.game, 'default.xex'), 'rb').read()
     build = {'edition': a.edition, 'xex_sha256': sha256(xex), 'nro': game_cfg['nro']}
     nro = open(a.nro, 'rb').read()
-    shutil.copyfile(a.nro, os.path.join(REL, game_cfg['nro']))
     build['nro_sha256'] = sha256(nro)
+    # pgr4-nx-installer (2026-12-14): GitHub refuses a file over 100 MB (PGR4's NRO is 126 MB): a big one is stored as
+    # gzip (46 MB), which the page decompresses and checks against nro_sha256 (lib/install.js)
+    plain = os.path.join(REL, game_cfg['nro'])
+    for old in (plain, plain + '.gz'):
+        if os.path.exists(old):
+            os.remove(old)
+    if len(nro) > a.nro_gzip_mb << 20:
+        stored = gzip.compress(nro, 9, mtime=0)
+        open(plain + '.gz', 'wb').write(stored)
+        build['nro_gzip'] = {'file': game_cfg['nro'] + '.gz', 'sha256': sha256(stored)}
+        print(f'the NRO, {len(nro):,} bytes, stored as gzip: {len(stored):,}')
+    else:
+        shutil.copyfile(a.nro, plain)
     # 2026-11-18: the game's files, which the page checks the player's copy against (tools/game_files.py)
     from game_files import game_files
     build['game_files'] = game_files(a.game, game_cfg.get('skip', []))

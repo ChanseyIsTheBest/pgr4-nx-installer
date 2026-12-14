@@ -62,6 +62,7 @@
     "min_saving": 0
   },
   "dlc": true,
+  "lsfg": true,
   "update": {
     "title": "Title Update #2"
   },
@@ -71,7 +72,7 @@
     "dlc": "Optional: the game's downloadable packs, as the Xbox 360 packages you have (<code>LIVE</code> files, such as Vehicle Pack 1). The game reads them in place from <code>dlc/</code>.",
     "audio": "Re-encode the music and the sound banks to Opus (recommended): the radio's 115 songs at 96 kbit/s (about 0.64 GB to 0.38 GB) and the 155 sound banks' XMA sounds at 128 / 64 kbit/s (about 176 MB to 123 MB), as the port's own set. Needs a browser with an Opus encoder (Chrome, Edge or Firefox); without one, or unticked, the original songs and sounds are kept.",
     "movies": "Re-encode the movies to H.265 (recommended: the Switch's video hardware plays them): each movie's bitrate stepped until it is as good as the port's own set (a mean PSNR of 40 dB), about 0.42 GB to 0.19 GB; a movie the encoder cannot match stays Bink. Needs a browser with an H.265 encoder and decoder (Chrome or Edge on a recent graphics card); without one, or unticked, the original movies are kept.",
-    "settings": "The game writes its settings file, <code>pgr4.toml</code>, at its first start; the game menu (hold A+B+X+Y+L+R) changes it.",
+    "settings": "The game starts at 720p handheld and 900p on the TV, both with 2x MSAA, and writes its settings file, <code>pgr4.toml</code>, at its first start; the game menu (hold A+B+X+Y+L+R) changes the resolutions, the edge smoothing, the frame rate cap and more.",
     "footer": "Project Gotham Racing is a trademark of Microsoft. Not affiliated with or endorsed by Bizarre Creations, Microsoft or Nintendo."
   }
 }

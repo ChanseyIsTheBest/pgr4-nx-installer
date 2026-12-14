@@ -5,7 +5,11 @@
       "edition": "Xbox 360 disc",
       "xex_sha256": "f9a411d8f1a1a3c38bd4a5ab509b40a9bf9c07338187c66c073f0493b89f423e",
       "nro": "pgr4-nx.nro",
-      "nro_sha256": "ca13f0337ecf5b98a6c2a7c5b123705409794667e0cdb67d9dd03e38dddd076d",
+      "nro_sha256": "8b221c3b34bcb4622050383626990fda3d89cacd733d6f5165273f87b70b1bc8",
+      "nro_gzip": {
+        "file": "pgr4-nx.nro.gz",
+        "sha256": "843956cbc73c6d3c3196991c8c8bb2bb4ec243ee487270dc2fd9a033f15a0e07"
+      },
       "game_files": {
         "ai.pak": 107524096,
         "Camera/Camera_FrontEnd.bin": 20445,
@@ -2058,17 +2062,43 @@
           "vs_660beb4e7fd48613"
         ]
       },
-      "variants_sha256": "5de923187c81945722098fc72606c42608a3387bb9bc34ff395f2416cb7d0c4f",
+      "variants_sha256": "3c55740f54afca41ec7f827ab1abf6f4be507e8b73f1a82354295cfa7a95dc9d",
+      "coverage": [
+        {
+          "name": "97",
+          "file": "variants.txt",
+          "min_score": 0.2,
+          "sha256": "3c55740f54afca41ec7f827ab1abf6f4be507e8b73f1a82354295cfa7a95dc9d",
+          "variants": 8780,
+          "total": 8780,
+          "card_bytes": 47938800
+        },
+        {
+          "name": "98",
+          "file": "variants_98.txt",
+          "min_score": 0.0908,
+          "sha256": "359ced2259ef888ec739883ebedf685807fb045143f2cce625cd7895b0838b19",
+          "variants": 9962,
+          "total": 18742,
+          "card_bytes": 102331320,
+          "deko3d_shaders_sha256": "e1fbdf4a0f3ea408bb56c72f76ffad971aea642199256c113f51ad129459b215"
+        }
+      ],
       "files": [
         {
           "path": "pipeline_list.bin",
           "source": "pipeline_list.bin",
           "with_cache": true,
-          "sha256": "31833e1c6ec06a2ba24f2dce77b93b8d610ffc7a612eeb20663e63d4d1da7159"
+          "sha256": "a1e718602bf76790588d78dddedecd0762258d5686c29aa3bea18b4675a3bf24"
+        },
+        {
+          "path": "LICENSES.txt",
+          "source": "LICENSES.txt",
+          "sha256": "6e7ea3a28873a7a55a2f5083973f5561f32ee77f023cf7b8bd7e125f2c01d696"
         }
       ],
       "deko3d_glsl_sha256": "0734b23ca4169275530ed106e63a72aa69e6e50c9074861b4ff1648a3d18b6c5",
-      "deko3d_shaders_sha256": "22754f84fd88d28634e5e980292ad8aafcf261ea4db564dd957f807971804cce"
+      "deko3d_shaders_sha256": "8c399b4311d8e60bc6e764ba3b7a2d6aeae5626c42c7684b17c41b69a0b47f76"
     }
   ],
   "shader_common_sha256": "62796233c5a63436f9ed21759b39be398ecc68094bc440d380bde6e85088edcb"
