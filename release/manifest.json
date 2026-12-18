@@ -11,7 +11,6 @@
         "sha256": "71621720e39d46d4b1b0adcd056b721ab7f5b05eae1c348eb6307e9bb3865f06"
       },
       "game_files": {
-        "achievements/names.toml": 54725,
         "ai.pak": 107524096,
         "Camera/Camera_FrontEnd.bin": 20445,
         "Camera/Camera_Garage_01.bin": 2407,

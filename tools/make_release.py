@@ -164,6 +164,14 @@ def main():
     # 2026-11-18: the game's files, which the page checks the player's copy against (tools/game_files.py)
     from game_files import game_files
     build['game_files'] = game_files(a.game, game_cfg.get('skip', []))
+    # 2026-12-18: pgr3-nx-installer 1.0.1 listed a game folder an install had been made from (its .lz4b / .opus / .hevc
+    # stand-ins, the port's achievements/names.toml), and the page then refused every player's disc as not whole. The
+    # game folder must be the disc's own files.
+    made = [k for k in build['game_files'] if k.lower().endswith(('.lz4b', '.zxcb', '.opus', '.hevc', '.xmop'))
+            or k.lower().startswith('achievements/')]
+    if made:
+        sys.exit(f'--game {a.game}: {len(made)} files an install or the port made ({", ".join(made[:4])}, ...); '
+                 'give an untouched copy of the disc')
     print(f'game files: {len(build["game_files"])}, {sum(build["game_files"].values()):,} bytes')
     if a.update:  # blur-nx (2026-11-18): the title update the player gives too (lib/update.js)
         xexp = os.path.join(a.update, 'default.xexp')
