@@ -1,16 +1,17 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "builds": [
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "f9a411d8f1a1a3c38bd4a5ab509b40a9bf9c07338187c66c073f0493b89f423e",
       "nro": "pgr4-nx.nro",
-      "nro_sha256": "8b221c3b34bcb4622050383626990fda3d89cacd733d6f5165273f87b70b1bc8",
+      "nro_sha256": "741e828c6bd7d9248ada45f2c784734696259ce52fdd161ba99d6ed4b986cb4c",
       "nro_gzip": {
         "file": "pgr4-nx.nro.gz",
-        "sha256": "843956cbc73c6d3c3196991c8c8bb2bb4ec243ee487270dc2fd9a033f15a0e07"
+        "sha256": "71621720e39d46d4b1b0adcd056b721ab7f5b05eae1c348eb6307e9bb3865f06"
       },
       "game_files": {
+        "achievements/names.toml": 54725,
         "ai.pak": 107524096,
         "Camera/Camera_FrontEnd.bin": 20445,
         "Camera/Camera_Garage_01.bin": 2407,
@@ -2062,26 +2063,25 @@
           "vs_660beb4e7fd48613"
         ]
       },
-      "variants_sha256": "3c55740f54afca41ec7f827ab1abf6f4be507e8b73f1a82354295cfa7a95dc9d",
+      "variants_sha256": "739a4f818d99014c7022efc56685ab7e681c0e3a69904201da09387ae79778a7",
       "coverage": [
         {
           "name": "97",
           "file": "variants.txt",
           "min_score": 0.2,
-          "sha256": "3c55740f54afca41ec7f827ab1abf6f4be507e8b73f1a82354295cfa7a95dc9d",
-          "variants": 8780,
-          "total": 8780,
-          "card_bytes": 47938800
+          "sha256": "739a4f818d99014c7022efc56685ab7e681c0e3a69904201da09387ae79778a7",
+          "variants": 6949,
+          "total": 6949,
+          "card_bytes": 37941540
         },
         {
           "name": "98",
           "file": "variants_98.txt",
           "min_score": 0.0908,
-          "sha256": "359ced2259ef888ec739883ebedf685807fb045143f2cce625cd7895b0838b19",
-          "variants": 9962,
-          "total": 18742,
-          "card_bytes": 102331320,
-          "deko3d_shaders_sha256": "e1fbdf4a0f3ea408bb56c72f76ffad971aea642199256c113f51ad129459b215"
+          "sha256": "d1c3208ccee6f23a31f91598576a80ee8af4d3e6a3daa5008c006274483ec76d",
+          "variants": 8438,
+          "total": 15387,
+          "card_bytes": 84013020
         }
       ],
       "files": [
@@ -2094,12 +2094,12 @@
         {
           "path": "LICENSES.txt",
           "source": "LICENSES.txt",
-          "sha256": "6e7ea3a28873a7a55a2f5083973f5561f32ee77f023cf7b8bd7e125f2c01d696"
+          "sha256": "2feaee07246aba51bb068f08c095ce0f339469b4e05437041395674149af9c2b"
         }
       ],
-      "deko3d_glsl_sha256": "0734b23ca4169275530ed106e63a72aa69e6e50c9074861b4ff1648a3d18b6c5",
-      "deko3d_shaders_sha256": "8c399b4311d8e60bc6e764ba3b7a2d6aeae5626c42c7684b17c41b69a0b47f76"
+      "deko3d_glsl_sha256": "1bb084f556dbc4bf1a5497919d5bc9e766b5341704a0fd128a8cea0187657779",
+      "deko3d_shaders_sha256": "4e55baf56197a87fb7f642e6b89404a42ae806b219994947efbc45dc754ddf36"
     }
   ],
-  "shader_common_sha256": "62796233c5a63436f9ed21759b39be398ecc68094bc440d380bde6e85088edcb"
+  "shader_common_sha256": "e3a7a0c57f95a345bda0fcee5c5032f1c87ccec439010088c5adbcd40d2d1697"
 }

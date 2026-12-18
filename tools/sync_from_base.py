@@ -17,7 +17,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = ['deko3d_glsl.py', 'deko3d_glsl_opt.py', 'gpr32_shaders.txt', 'lightbranch_shaders.txt', 'nullps_shaders.txt',
       'skinonce_shaders.txt', 'early_alpha.py', 'renut_early_alpha.py',
       'noearly_keep.txt',  # 2026-11-18 (blur-nx-installer): deko3d_glsl_opt.py reads it beside itself
-      'pgr3_round_exclude.txt']  # pgr3-nx-installer (2026-12-03): the shader round's per-shader exclusions, likewise
+      'glsl_pass_exclude.txt',  # pgr3-nx-installer (2026-12-03): the shader round's per-shader exclusions, likewise (the
+      # base's name since port 538; pgr4-nx-installer 2026-12-18)
+      'twinsel_shaders.txt']  # pgr4-nx-installer (2026-12-04): the twin-select list, read beside deko3d_glsl_opt.py too
 COMMON = 'app/thirdparty/reblue-XenosRecomp/XenosRecomp/shader_common.h'
 
 
